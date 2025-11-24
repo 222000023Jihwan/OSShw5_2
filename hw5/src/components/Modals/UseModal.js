@@ -24,6 +24,7 @@ const UserModal = ({show, onClose, onSave, user}) => {
     };
 
     const handleSubmit = (e) => {
+        e.preventDefault();
         onSave(formData);
         onClose();
     };

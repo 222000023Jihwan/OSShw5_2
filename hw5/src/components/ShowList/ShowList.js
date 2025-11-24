@@ -3,7 +3,7 @@ import axios from 'axios';
 import {Container, Table, Button} from 'react-bootstrap';
 import UserModal from '../Modals/UseModal';
 
-const API_URL = "http://localhost:3001/Users";
+const API_URL = "https://6911d70152a60f10c81f7bf3.mockapi.io/students";
 
 const ShowList = () => {
     const [users, setUsers] = useState([]);
@@ -13,7 +13,7 @@ const ShowList = () => {
 
     const fetchUsers = async () => {
         try {
-            const response = await axios.get("http://localhost:3001/Users");
+            const response = await axios.get(API_URL);
             setUsers(response.data);
             setLoading(false);
         } catch (error) {
@@ -29,7 +29,7 @@ const ShowList = () => {
     const handleDelete = async (id) => {
         if(window.confirm("Are you sure you want to delete this user?")){
             try {
-                await axios.delete(`${"http://localhost:3001/Users"}/${id}`);
+                await axios.delete(`${API_URL}/${id}`);
                 setUsers(users.filter(user => user.id !== id));
             } catch (error) {
                 console.error("Error deleting user:", error);
@@ -48,10 +48,10 @@ const ShowList = () => {
     const handleSave = async (user) => {
         try {
             if(currentUser){
-                const response = await axios.put(`${"http://localhost:3001/Users"}/${user.id}`, formData);
-                setUsers(users.map(user => user.id === currentUser.id ? response.data : user));
+                const response = await axios.put(`${API_URL}/${user.id}`, user);
+                setUsers(users.map(u => u.id === currentUser.id ? response.data : u));
             } else {
-                const response = await axios.post("http://localhost:3001/Users", formData);
+                const response = await axios.post(API_URL, user);
                 setUsers([...users, response.data]);
             }
             setModalShow(false);
@@ -98,7 +98,15 @@ const ShowList = () => {
                                     onClick={() => openEditModal(user)}
                                     >
                                     Edit
-                                    </Button>
+                                </Button>
+                                <Button
+                                    variant="danger"
+                                    size="sm"
+                                    className="me-2"
+                                    onClick={() => handleDelete(user.id)}
+                                    >
+                                    Delete
+                                </Button>
                             </td>
                         </tr>
                     ))}
